@@ -1,0 +1,3 @@
+# Minimal requirements for nightly job demo
+python-dateutil==2.8.2
+

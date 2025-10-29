@@ -1,0 +1,66 @@
+projects:
+  - name: customer-portal
+    environments:
+      - name: production
+        services:
+          - name: portal-web
+            type: web
+            runtime: node
+            plan: standard
+            buildCommand: npm ci && npm run build
+            startCommand: npm run start
+            envVars:
+              - key: NODE_ENV
+                value: production
+              - key: FEATURE_FLAG
+                value: payments
+        databases:
+          - name: portal-db
+            plan: pro-4gb
+            postgresMajorVersion: "17"
+            diskSizeGB: 25
+            ipAllowList: []
+        envVarGroups:
+          - name: prod-secrets
+            envVars:
+              - key: API_BASE_URL
+                value: https://portal.example.com/api
+              - key: JWT_SECRET
+                generateValue: true
+        networking:
+          isolation: enabled
+        permissions:
+          protection: enabled
+      - name: staging
+        services:
+          - name: portal-web-staging
+            type: web
+            runtime: node
+            plan: starter
+            buildCommand: npm install
+            startCommand: npm start
+            envVars:
+              - key: NODE_ENV
+                value: staging
+              - key: FEATURE_FLAG
+                value: preview
+          - name: nightly-jobs
+            type: cron
+            runtime: python
+            schedule: "0 1 * * *"
+            buildCommand: pip install -r requirements.txt
+            startCommand: python scripts/nightly.py
+        databases:
+          - name: portal-db-staging
+            plan: basic-1gb
+            ipAllowList: []
+        envVarGroups:
+          - name: staging-secrets
+            envVars:
+              - key: API_BASE_URL
+                value: https://staging.portal.example.com/api
+              - key: PLACEHOLDER_TOKEN
+                generateValue: true
+        networking:
+          isolation: disabled
+
