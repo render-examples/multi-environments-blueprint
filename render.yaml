@@ -7,7 +7,7 @@ projects:
             type: web
             runtime: node
             plan: standard
-            buildCommand: npm ci && npm run build
+            buildCommand: npm i && npm run build
             startCommand: npm run start
             envVars:
               - key: NODE_ENV
