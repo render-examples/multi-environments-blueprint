@@ -1,5 +1,5 @@
 projects:
-  - name: customer-portal
+  - name: customer-portal-env-demo
     environments:
       - name: production
         services:
