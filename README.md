@@ -2,6 +2,8 @@
 
 This is a minimal demo project showcasing the new blueprints projects and environments feature.
 
+**Note**: The applications in this repository have no real functionality. They exist solely to support the blueprint demonstration and show how to structure a multi-environment project.
+
 ## Project Structure
 
 - **Project Name**: customer-portal
