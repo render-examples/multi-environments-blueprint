@@ -3,7 +3,7 @@ projects:
     environments:
       - name: production
         services:
-          - name: portal-web
+          - name: portal-web-env-demo
             type: web
             runtime: node
             plan: standard
@@ -15,7 +15,7 @@ projects:
               - key: FEATURE_FLAG
                 value: payments
         databases:
-          - name: portal-db
+          - name: portal-db-env-demo
             plan: pro-4gb
             postgresMajorVersion: "17"
             diskSizeGB: 25
@@ -33,7 +33,7 @@ projects:
           protection: enabled
       - name: staging
         services:
-          - name: portal-web-staging
+          - name: portal-web-env-demo-staging
             type: web
             runtime: node
             plan: starter
@@ -51,7 +51,7 @@ projects:
             buildCommand: pip install -r requirements.txt
             startCommand: python scripts/nightly.py
         databases:
-          - name: portal-db-staging
+          - name: portal-db-env-demo-staging
             plan: basic-1gb
             ipAllowList: []
         envVarGroups:
